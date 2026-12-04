@@ -63,8 +63,18 @@ def questions():
                               {'role': 'system', 'content': SYSTEM},
                               {'role': 'user', 'content': json.dumps({'research_field': field, 'research_type': kind, 'specific_interest': focus}, ensure_ascii=False)}],
                               'max_tokens': 1800}, timeout=45)
+        app.logger.warning('AI_DIAGNOSTIC provider_http=%s', r.status_code)
         r.raise_for_status()
-        content = r.json()['choices'][0]['message']['content'].strip()
+        choice = r.json()['choices'][0]
+        content_raw = choice.get('message', {}).get('content')
+        finish = choice.get('finish_reason')
+        if finish not in ('stop', 'length', 'content_filter', 'tool_calls', 'function_call'):
+            finish = 'other_or_missing'
+        app.logger.warning('AI_DIAGNOSTIC finish_reason=%s content_chars=%s',
+                           finish, len(content_raw) if isinstance(content_raw, str) else 0)
+        if not isinstance(content_raw, str) or not content_raw.strip():
+            raise ValueError('Missing response content')
+        content = content_raw.strip()
         if content.startswith('```') and content.endswith('```'):
             content = content.split('\n', 1)[1].rsplit('```', 1)[0].strip()
         qs = json.loads(content)['questions']
@@ -76,7 +86,8 @@ def questions():
                 raise ValueError('Invalid question fields')
             clean.append({k: q[k].strip() for k in KEYS})
         return jsonify(questions=clean)
-    except (requests.RequestException, ValueError, KeyError, IndexError, TypeError, AttributeError):
+    except (requests.RequestException, ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
+        app.logger.warning('AI_DIAGNOSTIC exception_type=%s', type(exc).__name__)
         # Do not expose provider credentials, raw model responses, or error bodies.
         return jsonify(error='The AI provider did not return valid questions. Check the server configuration, model availability, and provider quota.'), 502
 
