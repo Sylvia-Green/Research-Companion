@@ -1,7 +1,8 @@
-"""Research Companion v0.1: one protected LLM call, no literature retrieval yet."""
+"""Research Companion v0.1: protected native Gemini generation, no literature retrieval."""
 import hmac
 import json
 import os
+import re
 from pathlib import Path
 
 import requests
@@ -118,26 +119,52 @@ def questions():
     field, kind, focus = (data.get(k, '') for k in ('field', 'type', 'focus'))
     if not all(isinstance(v, str) for v in (field, kind, focus)) or field not in FIELDS or kind not in TYPES or len(focus) > 300:
         return jsonify(error='Select a valid research field and type; keep the interest under 300 characters.'), 400
-    # Standard OpenAI-compatible chat completions endpoint; keys never leave the backend.
-    base = os.getenv('AI_API_BASE', 'https://api.openai.com/v1').rstrip('/')
+    # Native Gemini API. The previous AI_API_BASE (OpenAI compatibility) is
+    # intentionally unused; credentials are sent only to Google's fixed host.
+    model = os.environ['AI_MODEL'].strip()
+    if not re.fullmatch(r'gemini-[A-Za-z0-9._-]+', model):
+        app.logger.warning('AI_DIAGNOSTIC hint=invalid_gemini_model_setting')
+        return jsonify(error='Invalid Gemini model configuration.'), 503
+    url = f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
+    prompt = json.dumps({'research_field': field, 'research_type': kind,
+                         'specific_interest': focus}, ensure_ascii=False)
+    schema = {
+        'type': 'object',
+        'properties': {'questions': {
+            'type': 'array', 'minItems': 3, 'maxItems': 3,
+            'items': {'type': 'object',
+                      'properties': {k: {'type': 'string'} for k in KEYS},
+                      'required': list(KEYS)}
+        }},
+        'required': ['questions']
+    }
     try:
-        r = requests.post(base + '/chat/completions',
-                          headers={'Authorization': 'Bearer ' + os.environ['AI_API_KEY'], 'Content-Type': 'application/json'},
-                          json={'model': os.environ['AI_MODEL'], 'messages': [
-                              {'role': 'system', 'content': SYSTEM},
-                              {'role': 'user', 'content': json.dumps({'research_field': field, 'research_type': kind, 'specific_interest': focus}, ensure_ascii=False)}],
-                              'max_tokens': 1800}, timeout=45)
-        app.logger.warning('AI_DIAGNOSTIC provider_http=%s', r.status_code)
+        r = requests.post(url,
+                          headers={'x-goog-api-key': os.environ['AI_API_KEY'].strip(),
+                                   'Content-Type': 'application/json'},
+                          json={'systemInstruction': {'parts': [{'text': SYSTEM}]},
+                                'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
+                                'generationConfig': {'responseMimeType': 'application/json',
+                                                     'responseJsonSchema': schema,
+                                                     'maxOutputTokens': 4096}},
+                          timeout=(5, 45), allow_redirects=False)
+        app.logger.warning('AI_DIAGNOSTIC provider=native_gemini provider_http=%s', r.status_code)
         if not r.ok:
             log_provider_error(r)
         r.raise_for_status()
-        choice = r.json()['choices'][0]
-        content_raw = choice.get('message', {}).get('content')
-        finish = choice.get('finish_reason')
-        if finish not in ('stop', 'length', 'content_filter', 'tool_calls', 'function_call'):
+        if r.status_code != 200:
+            raise ValueError('Unexpected provider HTTP status')
+        choice = r.json()['candidates'][0]
+        finish = choice.get('finishReason')
+        if finish not in ('STOP', 'MAX_TOKENS', 'SAFETY', 'RECITATION', 'OTHER', 'BLOCKLIST', 'PROHIBITED_CONTENT', 'SPII', 'MALFORMED_FUNCTION_CALL'):
             finish = 'other_or_missing'
+        parts = choice.get('content', {}).get('parts', [])
+        content_raw = ''.join(p['text'] for p in parts if isinstance(p, dict)
+                              and not p.get('thought') and isinstance(p.get('text'), str))
         app.logger.warning('AI_DIAGNOSTIC finish_reason=%s content_chars=%s',
-                           finish, len(content_raw) if isinstance(content_raw, str) else 0)
+                           finish, len(content_raw))
+        if finish != 'STOP':
+            raise ValueError('Incomplete or blocked provider response')
         if not isinstance(content_raw, str) or not content_raw.strip():
             raise ValueError('Missing response content')
         content = content_raw.strip()
