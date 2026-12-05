@@ -7,8 +7,10 @@
 :root{color-scheme:light;--ink:#172b35;--muted:#546a75;--line:#dce6e7;--paper:#fff;--bg:#f3f7f7;--accent:#12685d;--light:#e8f5ef;--warm:#fff7e7}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}header{background:#153c3a;color:white;padding:24px 24px 38px}header>div,main{max-width:920px;margin:auto}.brand{font-size:15px;font-weight:650;letter-spacing:.04em}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:700}h1{font-size:clamp(26px,5vw,39px);line-height:1.15;margin:22px 0 10px}header p{color:#d2e8e3;margin:0;max-width:650px}main{padding:0 20px 30px}.panel{margin-top:22px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 4px 16px #173c3a06}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h2{font-size:19px;margin:0 0 8px}h3{font-size:17px;line-height:1.4;margin:8px 0 15px}.mode{font-size:12px;border-radius:99px;padding:4px 10px;background:var(--light);color:var(--accent);font-weight:700}.muted,small{color:var(--muted)}.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{font-size:14px;font-weight:650;display:block;margin:15px 0 6px}select,input{width:100%;border:1px solid #b7cbcc;border-radius:8px;padding:12px;font:inherit;background:white;color:var(--ink)}select:disabled,input:disabled{background:#f3f7f7;color:var(--muted);cursor:not-allowed}select:focus,input:focus{outline:2px solid #38877a;outline-offset:2px}button{background:var(--accent);color:white;border:0;border-radius:8px;padding:12px 20px;font:inherit;font-weight:650;cursor:pointer}button:disabled{opacity:.65;cursor:wait}button.secondary{background:white;border:1px solid var(--line);color:var(--accent);padding:8px 12px;font-size:13px}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:20px}.hint{font-size:13px;color:var(--muted)}.type-note{padding:12px 14px;background:#f0f7f6;border-radius:8px;font-size:14px;margin-top:12px}.question{border:1px solid var(--line);border-radius:10px;margin-top:14px;padding:18px}.number{color:var(--accent);font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase}dl{margin:0}dt{font-weight:650;font-size:13px;color:var(--muted);margin-top:12px}dd{margin:3px 0 0;font-size:14px}.caution{background:var(--warm);border-left:3px solid #c49a38;border-radius:5px;padding:12px 15px;font-size:13px;margin-top:16px}.error{background:#fff0ed;color:#8b3122;padding:12px;border-radius:8px;margin-top:15px;font-size:14px;white-space:pre-line;overflow-wrap:anywhere}footer{text-align:center;color:var(--muted);font-size:12px;padding:18px} [hidden]{display:none!important}@media(max-width:600px){.row{grid-template-columns:1fr;gap:0}.panel{padding:17px}header{padding:22px 20px 28px}.question{padding:14px}}
 
 textarea{width:100%;border:1px solid #b7cbcc;border-radius:8px;padding:12px;font:inherit;color:var(--ink);background:#fff;resize:vertical;min-height:90px}textarea:focus{outline:2px solid #38877a;outline-offset:2px}textarea:disabled{background:#f3f7f7}.own-question{border-top:1px solid var(--line);margin-top:22px;padding-top:16px}.own-question h3{margin:0 0 8px}.summary-table{overflow-x:auto;margin-top:16px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:10px 9px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{font-weight:650;color:var(--muted);background:#f3f7f7}.review-row{display:grid;grid-template-columns:minmax(120px,1.1fr) minmax(90px,.8fr) minmax(0,3fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;align-items:start}.review-row strong{font-size:13px}.rating{display:inline-block;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:650;white-space:nowrap;width:max-content;max-width:100%}.rating.pass{color:#12685d;background:#e8f5ef}.rating.revise{color:#805b0c;background:#fff4d8}.rating.fail,.rating.not_aligned{color:#8b3122;background:#fff0ed}.rating.unverified,.rating.not_applicable{color:#546a75;background:#f0f4f4}.revision{background:#f0f7f6;padding:12px 14px;border-radius:8px;margin-top:12px;font-size:14px}.review-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.review-head h3{margin:0}.context-summary{background:#f3f7f7;border-radius:8px;padding:12px 14px;font-size:13px;color:var(--muted);margin-top:12px}.busy-note{margin:6px 0 0;font-size:13px;color:var(--muted)}@media(max-width:600px){.review-row{grid-template-columns:1fr auto;gap:5px}.review-row .reason{grid-column:1/-1}.summary-table th,.summary-table td{padding:8px 6px}.rating{white-space:normal}}
+
+.choice-group{border:0;padding:0;margin:18px 0;min-width:0}.choice-group legend{font-size:14px;font-weight:650;margin-bottom:5px}.literature-choice{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:start;gap:11px;border:1px solid var(--line);border-radius:9px;padding:13px;margin:9px 0;cursor:pointer;font-weight:400}.literature-choice input[type=radio]{width:17px;height:17px;margin-top:3px;accent-color:var(--accent)}.literature-choice:has(input:checked){border-color:var(--accent);background:#f0f7f6}.literature-choice.unavailable{background:#f5f7f7;cursor:not-allowed}.literature-choice p{margin:7px 0 2px;line-height:1.5}.literature-choice small{display:block;margin-top:8px}.section-divider{border-top:1px solid var(--line);margin:24px 0 18px}.paper-meta{font-size:13px;color:var(--muted);margin:5px 0}.paper-links{display:flex;gap:15px;flex-wrap:wrap;margin-top:12px}.paper-link{color:var(--accent);font-size:13px;text-decoration:underline;text-underline-offset:2px;font-weight:650;overflow-wrap:anywhere}.question details{margin-top:13px;font-size:13px;color:var(--muted)}.question summary{cursor:pointer;color:var(--accent);font-weight:650}.evidence-matrix{min-width:1320px;table-layout:fixed}.evidence-matrix th:first-child{width:240px}.evidence-matrix th:nth-child(2){width:170px}.evidence-matrix th{width:228px}.evidence-matrix td{overflow-wrap:anywhere;line-height:1.55}.evidence-matrix small{display:block;margin-bottom:5px}.evidence-matrix .paper-link{display:block;margin-top:7px}.evidence-text{font-size:13px}.literature-table{border:1px solid var(--line);border-radius:8px;max-width:100%}.literature-table:focus{outline:2px solid var(--accent);outline-offset:2px}@media(max-width:600px){.literature-choice{padding:10px}.evidence-matrix{min-width:1250px}}
 </style></head>
-<body><header><div><div class="brand">RESEARCH COMPANION / V0.1.4</div><h1>Research Question Explorer</h1><p>Turn a research interest into questions you can investigate, compare and refine.</p></div></header>
+<body><header><div><div class="brand">RESEARCH COMPANION / V0.2</div><h1>Research Question Explorer</h1><p>Turn a research interest into questions you can investigate, compare and refine.</p></div></header>
 <main><section class="panel"><div class="topline"><h2>01 / Define your research interest</h2><span class="mode" id="mode">Preview mode</span></div><p class="hint" id="modeNote">Template-based examples for learning; no AI service connected.</p><form id="form">
 <div class="row">
 <div><label for="broadDomain">Research broad domain</label><select id="broadDomain" required></select></div>
@@ -22,7 +24,38 @@ textarea{width:100%;border:1px solid #b7cbcc;border-radius:8px;padding:12px;font
 <div class="own-question"><h3>Add your own research question <small>(optional)</small></h3><p class="hint">Enter one question relevant to the same broad, narrow and specific domain, research field and research type you selected above. Leave this blank to review only the three AI candidates.</p><label for="ownRQ">Your research question</label><textarea id="ownRQ" rows="3" maxlength="600" placeholder="Type your own research question here…"></textarea><p class="hint"><span id="rqCount">0 / 600 characters</span></p><div class="actions"><button type="button" id="runGate" disabled>Run Quality Gate</button><span class="hint" id="gateHint">Review available in AI mode.</span></div><div class="error" id="gateError" role="alert" hidden></div></div>
 <div class="caution"><strong>Research integrity:</strong> These are candidate questions, not verified research gaps. Check previous studies, data availability, ethics and feasibility before selecting a question.</div></section>
 <section class="panel" id="quality" hidden aria-live="polite"><div class="topline"><h2>03 / Research Question Quality Gate</h2><span class="mode">Preliminary review</span></div><p id="gateNote" class="hint"></p><div class="context-summary" id="reviewContext"></div><div class="summary-table" id="reviewSummary"></div><div id="reviewCards"></div><div class="caution"><strong>Research integrity:</strong> A pass means ready for further literature exploration, not final scientific approval. Novelty, dataset access, ethics approval, and publication suitability have not been verified. A revised question is only a suggestion; check it again before adopting it.</div></section>
-<footer>Writing Journal • Candidate questions and preliminary quality review • Literature discovery is the next planned module.</footer></main>
+<section class="panel" id="literature" hidden>
+  <div class="topline"><h2>04 / Select one question &amp; discover literature</h2><span class="mode">OpenAlex</span></div>
+  <p class="hint">Choose exactly one of the reviewed questions. Where a revision is suggested for a question marked Revise, the option below uses that revised wording explicitly. A preliminary literature search does not establish novelty.</p>
+  <fieldset class="choice-group"><legend>Research question for literature discovery</legend><div id="literatureChoices"></div></fieldset>
+  <div id="selectedQuestionWrap" class="revision" hidden><strong>Selected research question</strong><p id="selectedQuestion"></p><small id="selectedQuestionNote"></small></div>
+  <p class="hint" id="litHint">Select a question to begin.</p>
+  <div id="queryWrap" hidden>
+    <label for="query1">Search keywords 1</label><input id="query1" maxlength="220" placeholder="e.g. atrial fibrillation wearable burden" autocomplete="off">
+    <label for="query2">Search keywords 2 <small>(optional)</small></label><input id="query2" maxlength="220" placeholder="Alternative terms, synonyms or a narrower search" autocomplete="off">
+    <p class="hint">Gemini proposes keyword searches from the selected question. You can edit them and search again. Use quotes for phrases and AND / OR for combinations. The selected question stays fixed.</p>
+  </div>
+  <div class="actions"><button type="button" id="searchLiterature" disabled>Search related papers</button></div>
+  <div id="litError" class="error" role="alert" hidden></div>
+  <div id="paperResults" hidden aria-live="polite">
+    <div class="section-divider"></div><h3>Related publications</h3>
+    <p class="hint" id="paperNote"></p><div id="searchRecord" class="context-summary"></div><div id="paperCards"></div>
+    <div class="caution"><strong>Scope:</strong> These are real OpenAlex search results ranked by keyword relevance; a similar title or abstract is not proof of an identical research question. Records can include reviews, proceedings or preprints. Check the original publication and peer-review status.</div>
+    <div class="actions"><button type="button" id="buildMatrix" disabled>Build literature comparison matrix</button></div>
+    <p class="hint" id="matrixHint">Gemini will extract stated research questions or objectives, methods, findings and limitations from the retrieved abstracts.</p>
+  </div>
+</section>
+<section class="panel" id="matrixPanel" hidden aria-live="polite">
+  <div class="topline"><h2>05 / Literature comparison matrix</h2><span class="mode">Abstract evidence</span></div>
+  <p class="hint" id="matrixNote"></p>
+  <div id="matrixQuestion" class="context-summary"></div>
+  <div id="matrixError" class="error" role="alert" hidden></div>
+  <div class="summary-table literature-table" id="matrixTable" tabindex="0" aria-label="Literature comparison matrix"></div>
+  <div class="caution"><strong>Evidence boundary:</strong> Cells marked as quotations are checked against the available abstract. “Not found” means it was not extracted from the available abstract, not that the paper has no such information. An objective is not automatically an explicit research question. AI relevance ratings and excerpt selection require researcher review. Open the linked publication before making a research-gap claim.</div>
+  <div class="actions"><button type="button" class="secondary" id="downloadMatrix" disabled>Download matrix (CSV)</button><button type="button" class="secondary" id="retryMatrix" hidden>Retry remaining papers</button></div>
+</section>
+
+<footer>Writing Journal • Research question exploration • Literature discovery • Preliminary evidence matrix</footer></main>
 <script>
 const $=id=>document.getElementById(id);
 // Editable, illustrative domain taxonomy. Narrow options depend on the broad selection.
@@ -264,10 +297,10 @@ const checkLabels={domain:'Broad & narrow domain',specific:'Specific domain',fie
 const ratings={pass:'Pass',revise:'Revise',fail:'Fail',unverified:'Unverified',not_applicable:'Not applicable',not_aligned:'Not aligned'};
 const verdictLabels={pass:'Pass — explore literature',revise:'Revise',not_aligned:'Not aligned'};
 function selection(){return {broad_domain:$('broadDomain').value,narrow_domain:$('narrowDomain').value,specific_domain:$('focus').value.trim(),research_field:$('field').value,research_type:$('type').value};}
-function clearReview(){ $('quality').hidden=true;$('reviewCards').replaceChildren();$('reviewSummary').replaceChildren();$('gateError').hidden=true; }
+function clearReview(){ $('quality').hidden=true;$('reviewCards').replaceChildren();$('reviewSummary').replaceChildren();$('gateError').hidden=true;clearLiterature(); }
 function invalidate(){epoch++;current=null;$('results').hidden=true;clearReview();updateGateButton();}
 function updateGateButton(){const n=$('ownRQ').value.trim()?4:3;$('rqCount').textContent=$('ownRQ').value.length+' / 600 characters';$('runGate').disabled=pending||!ai||!current||current.mode!=='ai';$('gateHint').textContent=ai?'Review '+n+' question'+(n===1?'':'s')+' against your original selections.':'Connect the AI backend to run a real quality review.';}
-function setBusy(on){pending=on;$('broadDomain').disabled=on;$('narrowDomain').disabled=on||!Object.hasOwn(domains,$('broadDomain').value);const ready=domainReady();for(const id of ['focus','field','type'])$(id).disabled=on||!ready;$('generate').disabled=on;$('example').disabled=on;$('ownRQ').disabled=on;$('access').disabled=on;updateGateButton();}
+function setBusy(on){pending=on;$('broadDomain').disabled=on;$('narrowDomain').disabled=on||!Object.hasOwn(domains,$('broadDomain').value);const ready=domainReady();for(const id of ['focus','field','type'])$(id).disabled=on||!ready;$('generate').disabled=on;$('example').disabled=on;$('ownRQ').disabled=on;$('access').disabled=on;updateGateButton();updateLiteratureControls();}
 async function init(){if(location.protocol==='file:'){updateGateButton();return;}try{const r=await fetch('/api/status',{cache:'no-store'});if(!r.ok)return;const s=await r.json();if(s.mode==='ai'){ai=true;$('mode').textContent='AI mode';const m=Array.isArray(s.models)&&s.models.length?s.models.join(', then '):'the configured AI model';$('modeNote').textContent='Questions are generated by '+m+'. Literature is not searched yet.';$('accessWrap').hidden=false;}else if(s.mode==='configuration_error'){$('mode').textContent='Setup needed';$('modeNote').textContent='AI setup is incomplete. Template preview only until server settings are complete.';}}catch(e){/* Static preview stays explicitly labelled. */}finally{updateGateButton();}}
 function showTypeNote(){const d=info[$('type').value];$('typeNote').hidden=!d;if(d)$('typeNote').textContent=d[0];}
 $('type').addEventListener('change',showTypeNote);
@@ -299,7 +332,7 @@ function showReview(assessments,items,selected,model){
     for(const [key,name] of Object.entries(checkLabels)){const c=a.checks[key];const row=document.createElement('div');row.className='review-row';addText(row,'strong',name);appendRating(row,c.status);addText(row,'span',c.reason,'reason');card.append(row);}
     const dl=document.createElement('dl');addText(dl,'dt','Recommended next action');addText(dl,'dd',a.feedback);card.append(dl);if(a.revised_question){const rev=document.createElement('div');rev.className='revision';addText(rev,'strong','Suggested revision (not automatically adopted)');addText(rev,'p',a.revised_question);card.append(rev);}$('reviewCards').append(card);
   }
-  $('reviewSummary').append(table);$('quality').hidden=false;$('quality').scrollIntoView({behavior:'smooth',block:'start'});
+  $('reviewSummary').append(table);$('quality').hidden=false;showLiteratureChoices(assessments,items,selected);$('quality').scrollIntoView({behavior:'smooth',block:'start'});
 }
 async function apiPost(path,body){const access=$('access').value;if(!access)throw Error('Enter your private app access code.');const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-App-Access':access},body:JSON.stringify(body)});let data={};try{data=await r.json();}catch(_){}if(!r.ok)throw Error(data.error||('The server did not answer properly (HTTP '+r.status+'). Check the Render logs.'));return data;}
 $('form').addEventListener('submit',async e=>{
@@ -316,5 +349,93 @@ $('runGate').addEventListener('click',async()=>{
   catch(e){if(ticket===epoch){$('gateError').textContent=e.message||'Quality review failed. Your questions are unchanged.';$('gateError').hidden=false;}}
   finally{setBusy(false);$('runGate').textContent='Run Quality Gate';}
 });
+// V0.2: exactly one reviewed research question drives all literature operations.
+let literatureChoices=[], litSelection=null, selectedLit=null, literaturePapers=[], matrixRows=new Map(), matrixModels=new Set();
+const evidenceLabels={quoted:'Extracted',not_found:'Not found in available abstract',no_abstract:'No abstract available',unverified:'Unverified extraction — check original paper'};
+const relevanceLabels={direct:'Directly relevant',related:'Related',weak:'Weak match',uncertain:'Uncertain'};
+function clearMatrix(){matrixRows=new Map();matrixModels=new Set();$('matrixPanel').hidden=true;$('matrixError').hidden=true;$('matrixTable').replaceChildren();$('retryMatrix').hidden=true;}
+function clearPapers(){literaturePapers=[];$('buildMatrix').textContent='Build literature comparison matrix';$('paperResults').hidden=true;$('paperCards').replaceChildren();$('searchRecord').replaceChildren();clearMatrix();}
+function clearLiterature(){literatureChoices=[];litSelection=null;selectedLit=null;$('literature').hidden=true;$('literatureChoices').replaceChildren();$('selectedQuestionWrap').hidden=true;$('queryWrap').hidden=true;$('query1').value='';$('query2').value='';$('litError').hidden=true;clearPapers();updateLiteratureControls();}
+function updateLiteratureControls(){
+  for(const radio of $('literatureChoices').querySelectorAll('input[type=radio]'))radio.disabled=pending||radio.dataset.eligible!=='yes';
+  $('query1').disabled=pending||!selectedLit;$('query2').disabled=pending||!selectedLit;
+  $('searchLiterature').disabled=pending||!ai||!selectedLit;
+  $('buildMatrix').disabled=pending||!ai||!literaturePapers.length||matrixRows.size===literaturePapers.length;
+  $('retryMatrix').disabled=pending||matrixRows.size===literaturePapers.length;
+  $('downloadMatrix').disabled=pending||!literaturePapers.length||matrixRows.size!==literaturePapers.length;
+}
+function chooseLiterature(item){
+  if(pending||!item.eligible)return;
+  selectedLit=item;$('selectedQuestion').textContent=item.question;
+  $('selectedQuestionNote').textContent=item.revised?'Suggested revision explicitly selected for exploration; this wording has not been reviewed again.':'Original reviewed question selected for exploration.';
+  $('selectedQuestionWrap').hidden=false;$('queryWrap').hidden=true;$('query1').value='';$('query2').value='';$('litError').hidden=true;clearPapers();
+  $('litHint').textContent='Search OpenAlex for existing research on this question. The question is fixed for this search.';
+  $('searchLiterature').textContent='Search related papers';updateLiteratureControls();
+}
+function showLiteratureChoices(assessments,items,selected){
+  clearLiterature();litSelection={...selected};const byId=new Map(items.map(q=>[q.id,q]));
+  literatureChoices=assessments.map(a=>{const original=byId.get(a.id).question;const revision=typeof a.revised_question==='string'?a.revised_question.trim():'';const revised=a.verdict==='revise'&&!!revision;return {id:a.id,label:a.id==='USER'?'Your question':'Candidate '+a.id.slice(1),question:revised?revision:original,original,verdict:a.verdict,revised,eligible:a.verdict==='pass'||revised};});
+  for(const item of literatureChoices){
+    const label=document.createElement('label');label.className='literature-choice'+(item.eligible?'':' unavailable');
+    const radio=document.createElement('input');radio.type='radio';radio.name='chosenRQ';radio.value=item.id;radio.dataset.eligible=item.eligible?'yes':'no';radio.disabled=!item.eligible;
+    radio.addEventListener('change',()=>{if(radio.checked)chooseLiterature(item);});label.append(radio);
+    const body=document.createElement('div');const top=document.createElement('div');top.className='review-head';addText(top,'strong',item.label+(item.revised?' — suggested revision':''));appendRating(top,item.verdict,true);body.append(top);addText(body,'p',item.question);
+    if(item.revised){addText(body,'small','Original: '+item.original);addText(body,'p','Exploratory search using the revision; re-review before final adoption.','hint');}
+    if(!item.eligible)addText(body,'p',item.verdict==='not_aligned'?'Not aligned. Correct the question or research inputs and run the Quality Gate again.':'Needs revision before literature selection.','hint');
+    label.append(body);$('literatureChoices').append(label);
+  }
+  $('literature').hidden=false;$('litHint').textContent=literatureChoices.some(q=>q.eligible)?'Select exactly one question to begin.':'No question is ready for selection. Refine your question or selections and run the Quality Gate again.';
+  updateLiteratureControls();
+}
+function paperLink(parent,url,label){
+  try{const parsed=new URL(url);if(parsed.protocol!=='https:'||!['doi.org','openalex.org'].includes(parsed.hostname))return;const a=addText(parent,'a',label,'paper-link');a.href=parsed.href;a.target='_blank';a.rel='noopener noreferrer';}catch(e){/* Invalid metadata is not made clickable. */}
+}
+function showPapers(data){
+  if(!Array.isArray(data.papers)||data.papers.length>10||new Set(data.papers.map(p=>p.id)).size!==data.papers.length||data.papers.some(p=>!/^W\d+$/.test(p.id)||typeof p.title!=='string'||typeof p.proof!=='string'||typeof p.abstract!=='string'))throw Error('Incomplete literature results. Please search again.');
+  literaturePapers=data.papers;clearMatrix();$('paperCards').replaceChildren();$('searchRecord').replaceChildren();
+  $('paperNote').textContent=data.papers.length+' unique publication'+(data.papers.length===1?'':'s')+' retrieved from OpenAlex (maximum 10). '+data.papers.filter(p=>p.abstract).length+' with available abstract text.';
+  addText($('searchRecord'),'strong','Search record');addText($('searchRecord'),'div','Source: OpenAlex • '+(data.searched_at||'Date unavailable'));
+  (Array.isArray(data.queries)?data.queries:[]).forEach((q,i)=>addText($('searchRecord'),'div','Query '+(i+1)+': '+q+(Array.isArray(data.completed_queries)&&!data.completed_queries.includes(q)?' (not completed)':'')));
+  for(const warning of Array.isArray(data.warnings)?data.warnings:[])addText($('searchRecord'),'p',warning,'hint');
+  if(!literaturePapers.length)addText($('paperCards'),'p','No matching records returned. Broaden or change the search keywords and search again.','hint');
+  literaturePapers.forEach((p,i)=>{const card=document.createElement('article');card.className='question';addText(card,'div','Paper '+(i+1),'number');addText(card,'h3',p.title);addText(card,'p',[p.authors||'Authors not indexed',p.year||'Year not indexed',p.venue||'Venue not indexed'].join(' • '),'paper-meta');addText(card,'p','Publication type: '+(p.type||'unknown')+' • '+(p.abstract?(p.abstract_truncated?'Partial abstract available':'Abstract available'):'No abstract available'),'hint');const links=document.createElement('div');links.className='paper-links';paperLink(links,p.link,p.doi?'Open publication / DOI':'Open publication record');if(p.doi)paperLink(links,p.openalex_url,'OpenAlex record');card.append(links);if(p.abstract){const details=document.createElement('details');addText(details,'summary','View available abstract');addText(details,'p',p.abstract);if(p.abstract_truncated)addText(details,'small','Abstract excerpt is incomplete; verify the source.');card.append(details);}$('paperCards').append(card);});
+  $('paperResults').hidden=false;$('searchLiterature').textContent='Search again';$('matrixHint').textContent=literaturePapers.length?'Review all '+literaturePapers.length+' retrieved records using their available abstracts. The AI will assess relevance and extract evidence; missing items remain unverified.':'Modify the query to retrieve papers before building the matrix.';
+  $('paperResults').scrollIntoView({behavior:'smooth',block:'start'});updateLiteratureControls();
+}
+$('searchLiterature').addEventListener('click',async()=>{
+  if(pending||!selectedLit||!litSelection)return;const selected=selectedLit,context={selection:litSelection,question:selected.question};$('litError').hidden=true;clearPapers();setBusy(true);$('searchLiterature').textContent='Preparing search…';
+  try{
+    let queries=[$('query1').value.trim(),$('query2').value.trim()].filter(Boolean);
+    if(!queries.length){$('queryWrap').hidden=false;const plan=await apiPost('/api/literature-plan',context);if(!Array.isArray(plan.queries)||!plan.queries.length||plan.queries.length>2||plan.queries.some(q=>typeof q!=='string'||!q.trim()||q.length>220))throw Error('Could not prepare search terms. Enter your own keywords and search again.');queries=plan.queries;$('query1').value=queries[0];$('query2').value=queries[1]||'';}
+    $('queryWrap').hidden=false;$('searchLiterature').textContent='Searching OpenAlex…';
+    const data=await apiPost('/api/literature-search',{...context,queries});if(selectedLit===selected)showPapers(data);
+  }catch(e){$('queryWrap').hidden=false;$('litError').textContent=e.message||'Literature search failed. Edit your keywords or try again.';$('litError').hidden=false;}
+  finally{setBusy(false);$('searchLiterature').textContent=literaturePapers.length?'Search again':'Search related papers';}
+});
+function renderMatrix(){
+  $('matrixPanel').hidden=false;$('matrixQuestion').textContent=selectedLit.question;
+  $('matrixNote').textContent='Reviewed '+matrixRows.size+' of '+literaturePapers.length+' records'+(matrixModels.size?' • AI: '+Array.from(matrixModels).join(', '):'')+'. Research questions or stated aims and the other evidence fields are extracted from available abstract text, not full papers.';
+  $('matrixTable').replaceChildren();const table=document.createElement('table');table.className='evidence-matrix';const headers=['Paper / source','Relevance to selected RQ','Their research question / stated aim','Research method','Main findings','Reported limitations'];const head=table.createTHead().insertRow();headers.forEach(t=>{const th=addText(head,'th',t);th.scope='col';});const tbody=table.createTBody();
+  literaturePapers.forEach((paper,i)=>{const tr=tbody.insertRow(),reference=tr.insertCell(),row=matrixRows.get(paper.id);addText(reference,'strong',(i+1)+'. '+paper.title);addText(reference,'div',[paper.year||'Year unknown',paper.type].join(' • '),'hint');paperLink(reference,paper.link,paper.doi?'DOI / paper':'OpenAlex record');const rel=tr.insertCell();if(row){addText(rel,'strong',relevanceLabels[row.relevance]||'Uncertain');addText(rel,'p',row.relevance_reason,'hint');}else addText(rel,'span','Pending review','hint');
+    for(const k of ['rq','method','findings','limitations']){const cell=tr.insertCell(),item=row?.fields?.[k];if(!item){addText(cell,'span','Pending review','hint');continue;}if(item.status==='quoted'){if(k==='rq')addText(cell,'small',row.rq_kind==='question'?'Explicit research question':'Stated objective / aim');addText(cell,'div','“'+item.text+'”','evidence-text');}else addText(cell,'span',evidenceLabels[item.status]||'Unverified','hint');}
+  });$('matrixTable').append(table);updateLiteratureControls();
+}
+async function buildLiteratureMatrix(){
+  if(pending||!selectedLit||!literaturePapers.length)return;
+  $('matrixError').hidden=true;$('retryMatrix').hidden=true;setBusy(true);$('buildMatrix').textContent='Reviewing abstracts…';
+  const selected=selectedLit,context={selection:litSelection,question:selected.question};renderMatrix();$('matrixPanel').scrollIntoView({behavior:'smooth',block:'start'});
+  try{const remaining=literaturePapers.filter(p=>!matrixRows.has(p.id));for(let i=0;i<remaining.length;i+=5){const papers=remaining.slice(i,i+5);const data=await apiPost('/api/literature-matrix',{...context,papers});const rows=data.rows;const expected=new Set(papers.map(p=>p.id));if(!Array.isArray(rows)||rows.length!==papers.length||new Set(rows.map(r=>r.id)).size!==papers.length||rows.some(r=>!expected.has(r.id)||!r.fields||['rq','method','findings','limitations'].some(k=>!r.fields[k]||!Object.hasOwn(evidenceLabels,r.fields[k].status))))throw Error('Incomplete matrix batch. Retry the remaining papers.');if(selectedLit!==selected)return;for(const row of rows)matrixRows.set(row.id,row);if(data.model)matrixModels.add(data.model);renderMatrix();}}
+  catch(e){$('matrixError').textContent=(e.message||'Matrix extraction failed.')+' Completed rows have been preserved.';$('matrixError').hidden=false;$('retryMatrix').hidden=false;}
+  finally{setBusy(false);$('buildMatrix').textContent=matrixRows.size===literaturePapers.length?'Matrix completed':'Build literature comparison matrix';updateLiteratureControls();}
+}
+$('buildMatrix').addEventListener('click',buildLiteratureMatrix);$('retryMatrix').addEventListener('click',buildLiteratureMatrix);
+$('downloadMatrix').addEventListener('click',()=>{
+  if(pending||!selectedLit||matrixRows.size!==literaturePapers.length)return;
+  const headers=['Selected research question','Paper title','Authors','Year','Venue','Publication type','Paper URL','OpenAlex URL','AI relevance','Relevance explanation','RQ or aim type','Research question or aim','Research method','Findings','Reported limitations','Evidence scope'];
+  const records=literaturePapers.map(p=>{const r=matrixRows.get(p.id);return [selectedLit.question,p.title,p.authors,p.year,p.venue,p.type,p.link,p.openalex_url,relevanceLabels[r.relevance]||'Uncertain',r.relevance_reason,r.rq_kind,...['rq','method','findings','limitations'].map(k=>r.fields[k].status==='quoted'?r.fields[k].text:evidenceLabels[r.fields[k].status]),p.abstract?(p.abstract_truncated?'Partial abstract':'Available abstract only'):'No abstract'];});
+  const escapeCSV=value=>{let s=String(value??'');if(/^\s*[=+\-@]/.test(s)||/^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};
+  const csv='\uFEFF'+[headers,...records].map(r=>r.map(escapeCSV).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));const a=document.createElement('a');a.href=url;a.download='research-companion-literature-matrix.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+
 init();
 </script></body></html>
